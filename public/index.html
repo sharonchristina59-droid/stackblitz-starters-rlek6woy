@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESUME ANALYZER & JOURNEY MAPPER</title>
+    <script src="https://cdnjs.cloudflare.com"></script>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RESUME ANALYZER & JOURNEY MAPPER</h1>
+            <p class="subtitle">Upload resumes to get the best candidate for the job role!!</p>
+        </header>
+
+        <main>
+            <!-- Job Requirements -->
+            <div class="section-card">
+                <h2> Step 1:Job Requirement</h2>
+                
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" id="jobTitle" placeholder="e.g.,Data Analyst">
+                </div>
+                
+                <div class="form-group">
+                    <label>Job Description</label>
+                    <textarea id="jobDescription" rows="6" placeholder="Give a detailed job description"></textarea>
+                  </div>  
+                  <div class="form-group">
+                      <label>Required Skills (add commas to seperate the skills)</label>
+                      <input type="text" id="requiredSkills" placeholder="e.g., Communication, Python, etc...">
+                  </div> 
+                  <div class="form-group">
+                    <label>Experience (years)</label>
+                    <input type="number" id="experienceYears" min="0" placeholder="e.g., 5">
+                </div>
+            </div>
+
+            <!-- uploading area for rsumes in .pdf format -->
+            <div class="section-card">
+                <h2> Step 2: Upload Resumes (Unlimited)</h2>
+                <div class="upload-zone" id="uploadZone">
+                    <p> DRAG & DROP or BROWSE from the files</p>
+                    <input type="file" id="resumeFiles" multiple accept=".pdf,application/pdf" hidden>
+
+                    <button class="browse-btn" id="browseBtn">Browse Files</button>
+                </div>
+                <div id="filesList"></div>
+            </div>
+
+            <!-- Analyzing corner -->
+            <button class="analyze-btn" id="analyzeBtn" disabled>
+                Analyze & Rank the Candidates 
+            </button>
+
+            <!-- Loading -->
+            <div class="loading hidden" id="loading">
+                <div class="spinner"></div>
+                <p>Analyzing resumes...</p>
+              </div>
+
+              <!-- Results -->
+              <div class="results hidden" id="results">
+                  <h2> Candidate Ranking </h2>
+                  <div class="stats">
+                      <div class="stat-box">
+                          <span class="stat-value" id="totalCandidates">0</span>
+                          <span class="stat-label">Total Candidates</span>
+                      </div>
+                      <div class="stat-box">
+                          <span class="stat-value" id="avgScore">0%</span>
+                          <span class="stat-label">Average Match</span>
+                      </div>
+                      <div class="stat-box">
+                          <span class="stat-value" id="topMatches">0</span>
+                          <span class="stat-label">Top Matches (>70%)</span>
+                      </div>
+                    </div>
+                    <div id="candidatesList"></div>
+                </div>
+            </main>
+        </div>
+        <script src="script.js"></script> 
+    </body>
+</html>    
+  
+
+  
